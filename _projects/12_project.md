@@ -82,7 +82,7 @@ During validation, the model achieved strong performance across the three primar
 - **Body Segmentation IoU:** 0.497
 - **Solar Panel Segmentation IoU:** 0.021
 
-The competition submission earned an **approximately top 6% leaderboard finish (28 / 467 submissions)** in the ESA SPARK 2026 Stream-1 challenge.
+The competition submission earned an **approximately top 5% leaderboard finish (28 / 568 submissions)** in the ESA SPARK 2026 Stream-1 challenge.
 
 These validation results were measured on synthetic imagery. Classification and bounding box localization were stronger than segmentation; solar-panel IoU of 0.021 remains a substantial limitation. These metrics do not establish performance on real spacecraft imagery or in flight.
 
