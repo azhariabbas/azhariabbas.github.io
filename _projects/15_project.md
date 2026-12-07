@@ -1,131 +1,59 @@
 ---
-layout: page
+layout: default
 title: Vision-Generative Assurance for Spacecraft Rendezvous and Proximity Operations
 description: AIAA SciTech 2027 research project on assurance-centered generative autonomy for spacecraft RPO.
 img: assets/img/vision_generative_rpo.png
 importance: 5
 ---
 
-## Overview
+<div class="post" markdown="block">
+<header class="post-header">
+  <h1 class="post-title">Evaluating Spacecraft Classification, Localization, and Segmentation on SPARK 2026</h1>
+  <p class="post-description">Azhari Abbas, Luca Sportelli, and Di Wu<br>Embry-Riddle Aeronautical University · Submitted to AIAA SciTech 2027</p>
+</header>
 
-Rendezvous and proximity operations are safety-critical because a spacecraft must reason about target geometry, relative motion, keep-out zones, sensor uncertainty, lighting conditions, and abort conditions during close approach. A purely learned controller is difficult to justify in this environment because mission rules must remain explicit, auditable, and enforceable.
+<article markdown="block">
 
-This project explores a vision-generative autonomy architecture for spacecraft rendezvous and proximity operations, with a focus on keeping learned systems bounded by deterministic mission safety rules. The goal is not to let an AI model directly command a spacecraft. Instead, the system uses perception to estimate the scene, binds mission rules into machine-checkable constraints, generates traceable mission procedures, and verifies every candidate action through a deterministic safety shield before execution.
+A model can identify a spacecraft and draw a tight box around it while missing a solar panel that extends beyond the body. We used synthetic images of ten spacecraft to ask why panels were so hard to segment. We tested how the training code interpreted the annotation colors, then measured how panel overlap varied with the number of panel pixels in the reference image.
 
-The work was developed as an AIAA SciTech 2027 research project. It combines spacecraft computer vision, generative procedure planning, offline reinforcement learning verification, and safety-constrained autonomy for RPO scenarios.
+Our EfficientNet-B0 model predicts the spacecraft class, a bounding box, and separate masks for the body and solar panels from a single image. We used the University of Luxembourg’s SPARK 2026 Stream 1 release, with 60,000 training images and 20,000 validation images of the same ten spacecraft. All results below are internal measurements on the released validation set. [SPARK 2026 challenge](https://cvi2.uni.lu/spark2026/)
 
-## System Architecture
+## What the mask colors revealed
 
-The architecture is divided into two paths:
+The released JPEG annotations use red for the body and blue for panels. Our original decoder converted the colors to grayscale and split the spacecraft pixels by brightness. On the 256 × 256 validation grid, it assigned **96.64% of pixels closest to blue** to the body channel. The disagreement extended into panel interiors, even away from compressed edges.
 
-### Runtime Path
+We retrained the ImageNet-initialized model on all 60,000 training images, using two types of training targets. One used grayscale brightness and the other assigned each pixel to the nearest of black, red, and blue in RGB space. We scored both against the same color reference. Across two training seeds, using color targets raised mean per-image panel intersection over union (IoU) **from 0.0523 to 0.3302**. An IoU of 1 means the predicted panel and the reference overlap perfectly. Confirming the physical panel boundaries would require independent annotations.
 
-The runtime path converts live spacecraft observations into safe, executable procedures:
+## Did pair pretraining help?
 
-1. **Sensors** collect visual observations of the target spacecraft.
-2. **VLM perception** converts images into structured scene state and uncertainty estimates.
-3. **Mission rules and constraints** are bound into machine-checkable logic.
-4. **Procedure generation** proposes traceable step-by-step mission actions.
-5. **Safety shield** checks each candidate action against deterministic constraints.
-6. **GNC execution** receives only verified actions.
+In a separate experiment, we reserved 1,000 training images for development and trained on the other 59,000. We compared direct ImageNet fine-tuning with four ways of pretraining on pairs of augmented images. All five models received the same supervised training budget. The table compares direct fine-tuning with the pair configuration that had the highest mean panel IoU. Values are averages over two seeds.
 
-### Offline Assurance Path
+| Validation metric | Direct fine-tuning | Balanced pairs with black padding |
+|:---|---:|---:|
+| Classification accuracy | 99.16% | 97.73% |
+| Bounding-box IoU | 0.8557 | 0.8590 |
+| Body IoU | 0.6142 | 0.6001 |
+| Panel IoU | 0.3179 | 0.3095 |
+{: .table .table-sm }
 
-The offline path supports verification before flight use:
+The balanced-pair model gave slightly better box overlap on average. Direct fine-tuning had the highest panel IoU of all five configurations at both seeds. The smallest panels remained the hardest to segment. With direct fine-tuning, mean panel IoU was **0.0138** on images with 1–64 reference panel pixels and **0.6088** on images with at least 656, measured on the same 256 × 256 grid.
 
-1. Simulation and digital twin testing evaluate candidate procedures.
-2. Monte Carlo stress testing exposes weak cases under uncertainty.
-3. Reinforcement learning is used only as an offline verifier and repair loop.
-4. Version control, V&V, and approval gates determine what can enter the runtime system.
+## What this means for rendezvous
 
-No online learning or direct reinforcement-learning-to-actuator path is allowed.
+A box or mask locates a spacecraft in the image. Estimating how much clearance an approaching vehicle has around a panel would also require a navigation estimate with error bounds. The manuscript proposes an interface that would pass those bounds, a candidate trajectory, and the applicable mission rules to an independent verifier. Navigation, procedure generation, and closed-loop safety verification remain future work.
 
-## Project Diagram
+## Earlier project report
 
-<div class="row justify-content-center">
-  <div class="col-sm-10 mt-3 mt-md-0">
-    {% include figure.liquid path="assets/img/vision_generative_rpo.png" title="Vision-generative assurance architecture for spacecraft RPO" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
+The [May 2026 project report (PDF)]({{ '/assets/pdf/rpo_aiaa_scitech2027.pdf' | relative_url }}) describes the original rendezvous concept and preliminary perception experiments.
 
-**Figure:** Vision-generative assurance architecture for spacecraft rendezvous and proximity operations. The runtime path converts sensor observations into structured scene state and uncertainty estimates, binds mission rules into constraints, generates traceable procedures, and verifies candidate actions through a deterministic safety shield. The offline assurance path uses simulation, Monte Carlo testing, and RL-based verifier/repair loops before version-controlled approval.
-
-## Perception Foundation
-
-To support the architecture, I developed a spacecraft perception foundation using the ESA SPARK 2026 Stream 1 dataset. The perception model was designed as a multi-task spacecraft vision system capable of predicting:
-
-- Spacecraft class
-- Bounding box location
-- Spacecraft body segmentation mask
-- Solar panel segmentation mask
-
-The baseline model used an EfficientNet-B0 encoder with task-specific heads for classification, bounding box regression, and segmentation. The model was trained on synthetic orbital imagery with varying spacecraft classes, lighting, orientation, scale, and background conditions.
-
-## Dataset and Preprocessing
-
-The dataset included synthetic spacecraft imagery across 10 spacecraft classes, with labels for classification, bounding boxes, and segmentation masks. A major preprocessing challenge was that the masks were stored as JPEG images, which introduced compression artifacts and thousands of unique pixel values. Exact RGB thresholding was unreliable, so I developed a grayscale-based extraction method to separate foreground, spacecraft body, and solar-panel regions.
-
-This preprocessing step was necessary to produce usable segmentation targets and improve the body-mask training results.
-
-## Modeling Approach
-
-Two main experiments were performed:
-
-### Supervised Multi-Task Baseline
-
-The baseline model was trained directly on the supervised SPARK tasks. It used a shared visual encoder and separate heads for classification, localization, and segmentation.
-
-The best supervised baseline achieved:
-
-| Metric | Result |
-|---|---:|
-| Classification Accuracy | 0.9843 |
-| Bounding Box IoU | 0.9101 |
-| Body Mask IoU | 0.7558 |
-| Solar Panel Mask IoU | 0.2151 |
-| Overall Score | 0.7163 |
-
-### Pair-Based View-Transformation Pretraining
-
-A second experiment used pair-based view-transformation pretraining. Two augmented views of the same spacecraft image were created using rotation, scale changes, translation, brightness and contrast changes, blur, and partial occlusion. The goal was to make the encoder more robust to viewpoint-like changes before supervised fine-tuning.
-
-The pair-pretrained model improved classification accuracy slightly, but did not improve the overall multi-task validation score. This showed that same-image transformed-pair pretraining was not strongly aligned with the hardest downstream task: thin solar-panel segmentation.
-
-## Key Results
-
-The supervised baseline produced the best overall validation score. It performed strongly on spacecraft classification and bounding box localization, and reached usable body segmentation performance. Solar panel segmentation remained the primary technical bottleneck because panels are thin, low-pixel-occupancy structures that are sensitive to downsampling, lighting, and mask artifacts.
-
-The final comparison was:
-
-| Model | Class Acc. | BBox IoU | Body IoU | Panel IoU | Score |
-|---|---:|---:|---:|---:|---:|
-| Supervised Baseline | 0.9843 | 0.9101 | 0.7558 | 0.2151 | 0.7163 |
-| Pair-Pretrained Fine-Tuned | 0.9912 | 0.9074 | 0.7483 | 0.2028 | 0.7124 |
-
-## Assurance Concept
-
-The central contribution of the project is the safety structure around learned autonomy. The system is intentionally conservative:
-
-- The perception model estimates scene state but does not command the spacecraft.
-- The generative model proposes procedures but does not modify mission rules.
-- Reinforcement learning is used only offline for stress testing and repair.
-- The deterministic safety shield remains the final authority before execution.
-- An independent abort monitor can trigger HOLD, RETREAT, or ABORT.
-
-This creates a path for using vision-generative models in spacecraft RPO without giving up the safety hierarchy required for flight-critical systems.
-
-## Future Work
-
-Future improvements include higher-resolution segmentation, stronger decoder architectures such as U-Net or FPN-style heads, better uncertainty estimation, and true multi-view synthetic spacecraft pretraining. The next step is to connect perception outputs to structured RPO state variables such as relative pose, keep-out margin, approach corridor status, visible appendages, and confidence flags.
-
-Additional work will focus on constrained MLLM procedure generation and simulation-based RL stress testing, while keeping all execution authority inside deterministic safety logic.
-
-## Report
-You can view the full project report here:
-
-<iframe 
-  src="/assets/pdf/rpo_aiaa_scitech2027.pdf"
+<iframe
+  src="{{ '/assets/pdf/rpo_aiaa_scitech2027.pdf' | relative_url }}"
+  title="Earlier project report from May 2026"
   width="100%"
-  height="600px"
+  height="600"
+  loading="lazy"
   style="border: none;">
 </iframe>
+
+</article>
+</div>
