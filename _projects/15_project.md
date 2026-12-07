@@ -28,13 +28,21 @@ We retrained the ImageNet-initialized model on all 60,000 training images, using
 
 In a separate experiment, we reserved 1,000 training images for development and trained on the other 59,000. We compared direct ImageNet fine-tuning with four ways of pretraining on pairs of augmented images. All five models received the same supervised training budget. The table compares direct fine-tuning with the pair configuration that had the highest mean panel IoU. Values are averages over two seeds.
 
-| Validation metric | Direct fine-tuning | Balanced pairs with black padding |
-|:---|---:|---:|
-| Classification accuracy | 99.16% | 97.73% |
-| Bounding-box IoU | 0.8557 | 0.8590 |
-| Body IoU | 0.6142 | 0.6001 |
-| Panel IoU | 0.3179 | 0.3095 |
-{: .table .table-sm }
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th scope="col">Validation metric</th>
+      <th scope="col">Direct fine-tuning</th>
+      <th scope="col">Balanced pairs with black padding</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Classification accuracy</th><td>99.16%</td><td>97.73%</td></tr>
+    <tr><th scope="row">Bounding-box IoU</th><td>0.8557</td><td>0.8590</td></tr>
+    <tr><th scope="row">Body IoU</th><td>0.6142</td><td>0.6001</td></tr>
+    <tr><th scope="row">Panel IoU</th><td>0.3179</td><td>0.3095</td></tr>
+  </tbody>
+</table>
 
 The balanced-pair model gave slightly better box overlap on average. Direct fine-tuning had the highest panel IoU of all five configurations at both seeds. The smallest panels remained the hardest to segment. With direct fine-tuning, mean panel IoU was **0.0138** on images with 1–64 reference panel pixels and **0.6088** on images with at least 656, measured on the same 256 × 256 grid.
 
