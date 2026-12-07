@@ -3,7 +3,7 @@ layout: default
 title: Evaluating Spacecraft Classification, Localization, and Segmentation on SPARK 2026
 description: AIAA SciTech 2027 submission on how training labels and pair pretraining affect solar-panel segmentation in spacecraft images.
 img: assets/img/spark-2026-cheops-mask.png
-importance: 5
+importance: 3
 ---
 
 <div class="post" markdown="block">
