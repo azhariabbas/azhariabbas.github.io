@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Vision-Generative Assurance for Spacecraft Rendezvous and Proximity Operations
-description: AIAA SciTech 2027 research project on assurance-centered generative autonomy for spacecraft RPO.
-img: assets/img/vision_generative_rpo.png
+title: Evaluating Spacecraft Classification, Localization, and Segmentation on SPARK 2026
+description: AIAA SciTech 2027 submission on how training labels and pair pretraining affect solar-panel segmentation in spacecraft images.
+img: assets/img/spark-2026-cheops-mask.png
 importance: 5
 ---
 
 <div class="post" markdown="block">
 <header class="post-header">
-  <h1 class="post-title">Evaluating Spacecraft Classification, Localization, and Segmentation on SPARK 2026</h1>
+  <h1 class="post-title">{{ page.title | escape }}</h1>
   <p class="post-description">Azhari Abbas, Luca Sportelli, and Di Wu<br>Embry-Riddle Aeronautical University · Submitted to AIAA SciTech 2027</p>
 </header>
 
