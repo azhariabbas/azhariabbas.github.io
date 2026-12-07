@@ -50,13 +50,13 @@ The balanced-pair model gave slightly better box overlap on average. Direct fine
 
 A box or mask locates a spacecraft in the image. Estimating how much clearance an approaching vehicle has around a panel would also require a navigation estimate with error bounds. The manuscript proposes an interface that would pass those bounds, a candidate trajectory, and the applicable mission rules to an independent verifier. Navigation, procedure generation, and closed-loop safety verification remain future work.
 
-## Earlier project report
+## Submitted manuscript
 
-The [May 2026 project report (PDF)]({{ '/assets/pdf/rpo_aiaa_scitech2027.pdf' | relative_url }}) describes the original rendezvous concept and preliminary perception experiments.
+[Read the submitted manuscript (PDF, 14 pages)]({{ '/assets/pdf/rpo_aiaa_scitech2027.pdf' | relative_url }})
 
 <iframe
   src="{{ '/assets/pdf/rpo_aiaa_scitech2027.pdf' | relative_url }}"
-  title="Earlier project report from May 2026"
+  title="Submitted manuscript on spacecraft perception using SPARK 2026"
   width="100%"
   height="600"
   loading="lazy"
