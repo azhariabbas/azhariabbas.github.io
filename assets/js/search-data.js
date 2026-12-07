@@ -46,9 +46,9 @@ ninja.data = [{
           description: "Experimental dynamics and control project using MATLAB/Simulink to model, simulate, and implement attitude control on a Parrot Mambo quadcopter.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/14_project/";
-            },},{id: "projects-vision-generative-assurance-for-spacecraft-rendezvous-and-proximity-operations",
-          title: 'Vision-Generative Assurance for Spacecraft Rendezvous and Proximity Operations',
-          description: "AIAA SciTech 2027 research project on assurance-centered generative autonomy for spacecraft RPO.",
+            },},{id: "projects-evaluating-spacecraft-classification-localization-and-segmentation-on-spark-2026",
+          title: 'Evaluating Spacecraft Classification, Localization, and Segmentation on SPARK 2026',
+          description: "AIAA SciTech 2027 submission on how training labels and pair pretraining affect solar-panel segmentation in spacecraft images.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/15_project/";
             },},{id: "projects-orbitflex-cubesat-team",
