@@ -114,6 +114,10 @@ html[data-theme="dark"] {
   --global-danger-block-text: #ffb9b9;
   --global-danger-block-title: #ffe0e0;
 
+  .projects .card-text {
+    color: color.mix($grey-color-light, $grey-color);
+  }
+
   .only-light {
     display: none;
   }

@@ -97,6 +97,8 @@ The ConOps also defines the repeat cadence for key activities. Image collection 
 
 ## References
 
+<div class="text-break" markdown="block">
+
 1. Weston, S. V., Burkhard, C. D., Stupl, J. M., Ticknor, R. L., Yost, B. D., Austin, R. A., Galchenko, P., Newman, L. K., and Santos Soto, L., "State-of-the-Art Small Spacecraft Technology," NASA/TP–20250000142, National Aeronautics and Space Administration, 2025. https://www.nasa.gov/smallsat-institute/sst-soa
 2. "Space-Based Imaging," Nüvü Camēras, 2026. https://www.nuvucameras.com/space-based-imaging-nuspace/
 3. "Onboard Computer (OBC)," EnduroSat, Sep. 30, 2025. https://www.endurosat.com/products/onboard-computer-with-gnss/
@@ -111,3 +113,5 @@ The ConOps also defines the repeat cadence for key activities. Image collection 
 12. "LEO2MP Engineering Camera," Satsearch, Nov. 16, 2025. https://satsearch.co/products/infinity-avionics-leo2mp-engineering-camera
 13. "Rod & Spacer Kit," Pumpkin, Inc. https://www.pumpkinspace.com/store/p33/Rod_%26_Spacer_Kit.html
 14. Schaire, S. H., "Near Earth Network (NEN) Users' Guide," 453-NENUG, Rev. 5, 2020.
+
+</div>

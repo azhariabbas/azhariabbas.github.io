@@ -25,6 +25,6 @@ profile:
 
 Hello! My name is Azhari Abbas. I’m an aerospace engineer focused on autonomous spacecraft operations, computer vision, and edge AI. I graduated from Embry-Riddle with a B.S. in Aerospace Engineering.
 
-My experience includes research and engineering roles at the [XD Lab](https://xdlab.space/), Embry-Riddle’s [Engineering Physics Propulsion Lab](https://eppl.us/), Mitsubishi Power Americas, Northrop Grumman, and [Docking Robotics](https://www.linkedin.com/company/docking-robotics/).
+My experience includes research and engineering roles at the [XD Lab](https://xdlab.space/), Embry-Riddle’s [Engineering Physics Propulsion Lab](https://erau.edu/research-and-innovation/labs/engineering-physics-propulsion-lab), Mitsubishi Power Americas, Northrop Grumman, and [Docking Robotics](https://www.linkedin.com/company/docking-robotics/).
 
 Explore my work on the [projects]({{ '/projects/' | relative_url }}) page. Outside of engineering, I spend time playing sports and learning from history’s greatest entrepreneurs.

@@ -39,10 +39,14 @@ This reflects a known trade-off: as the mixture becomes more oxidizer-rich, Tc r
 
 ## Performance Summary (from CEA outputs)
 
+<div class="table-responsive" role="region" aria-labelledby="performance-summary-from-cea-outputs" tabindex="0" markdown="block">
+
 | Model  | Chemistry                         | Pc     | Expansion | O/F range | Tc trend                  | Isp peak                 |
 |:------|:----------------------------------|------:|:---------|---------:|:--------------------------|:-------------------------|
 | Case A | Restricted (H₂O, H₂, O₂)          | 68 atm | Sea level | 2–10     | ~298 K (non-physical)     | ~736 m/s                 |
 | Case B | Full equilibrium (all species)    | 68 atm | Sea level | 2–10     | ~2070 → ~3670 K           | ~1790 m/s at O/F ≈ 2     |
+
+</div>
 
 ## Takeaways
 - Chemistry assumptions strongly affect predicted rocket performance.
