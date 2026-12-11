@@ -13,7 +13,7 @@ profile:
       <a href="https://www.linkedin.com/in/azhari5/" target="_blank" rel="noopener">
         <i class="fab fa-linkedin"></i> LinkedIn
       </a><br>
-      <a href="https://github.com/moistym" target="_blank" rel="noopener">
+      <a href="https://github.com/azhariabbas" target="_blank" rel="noopener">
         <i class="fab fa-github"></i> GitHub
       </a><br>
       <i class="fas fa-map-marker-alt"></i> Los Angeles, CA<br>
